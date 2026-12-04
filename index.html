@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111a19">
+  <meta name="description" content="家庭天气与 Vaterstetten 公共交通信息面板">
+  <link rel="manifest" href="./manifest.webmanifest?v=6">
+  <link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./icons/icon-192.png">
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+  <link rel="stylesheet" href="./styles.css?v=8">
+  <title>Sunshine Continent Dashboard</title>
+</head>
+<body>
+  <div class="page">
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="Sunshine Continent Dashboard 首页" data-i18n-aria="home">
+        <span class="brand-icon"><i class="fa-solid fa-sun" aria-hidden="true"></i><span class="icon-fallback">☀</span></span>
+        <span>Sunshine <span class="brand-light">Continent</span><small>DASHBOARD</small></span>
+      </a>
+      <div class="top-actions">
+        <span class="location-pill"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Vaterstetten, DE</span>
+        <div class="language-switch" role="group" aria-label="语言" data-i18n-aria="language">
+          <button type="button" data-language-choice="auto" aria-pressed="true" aria-label="跟随系统" data-i18n-aria="languageAuto" data-i18n-title="languageAuto"><span data-i18n="themeAuto">自动</span></button>
+          <button type="button" data-language-choice="zh" aria-pressed="false" aria-label="中文" title="中文" lang="zh">中</button>
+          <button type="button" data-language-choice="de" aria-pressed="false" aria-label="Deutsch" title="Deutsch" lang="de">DE</button>
+          <button type="button" data-language-choice="en" aria-pressed="false" aria-label="English" title="English" lang="en">EN</button>
+        </div>
+        <div class="theme-switch" role="group" aria-label="主题" data-i18n-aria="theme">
+          <button type="button" data-theme-choice="auto" aria-pressed="true" data-i18n-aria="themeAuto" data-i18n-title="themeAuto"><i class="fa-solid fa-circle-half-stroke" aria-hidden="true"></i><span class="icon-fallback" aria-hidden="true">◐</span><span class="theme-text" data-i18n="themeAuto">自动</span></button>
+          <button type="button" data-theme-choice="light" aria-pressed="false" data-i18n-aria="themeLight" data-i18n-title="themeLight"><i class="fa-solid fa-sun" aria-hidden="true"></i><span class="icon-fallback" aria-hidden="true">☀</span><span class="theme-text" data-i18n="themeLight">浅色</span></button>
+          <button type="button" data-theme-choice="dark" aria-pressed="false" data-i18n-aria="themeDark" data-i18n-title="themeDark"><i class="fa-solid fa-moon" aria-hidden="true"></i><span class="icon-fallback" aria-hidden="true">☾</span><span class="theme-text" data-i18n="themeDark">深色</span></button>
+        </div>
+        <button id="refresh" class="icon-button" type="button" aria-label="刷新所有数据" title="刷新所有数据" data-i18n-aria="refresh" data-i18n-title="refresh"><i class="fa-solid fa-rotate-right" aria-hidden="true"></i><span class="icon-fallback">↻</span></button>
+      </div>
+    </header>
+
+    <main>
+      <section class="welcome" aria-label="日期和时间" data-i18n-aria="dateTime">
+        <div>
+          <div class="eyebrow"><span class="live-dot"></span><span data-i18n="eyebrow">READY FOR THE DAY</span></div>
+          <h1><span data-i18n="greeting">准备出发</span><span class="wave"> ✳</span></h1>
+          <p data-i18n="greetingSub">出门之前，先看看今天的天气和交通。</p>
+        </div>
+        <div class="clock-block">
+          <div class="clock-info">
+            <time id="clock" class="clock">--:--<span>--</span></time>
+            <div id="date" class="date">正在获取日期</div>
+          </div>
+          <section class="weather-inline" aria-labelledby="weather-title">
+            <h2 id="weather-title" class="sr-only" data-i18n="weatherTitle">今日天气</h2>
+            <span class="weather-location">Vaterstetten</span>
+            <div id="weather-content" class="weather-content"><div class="loading" data-i18n="weatherLoading">正在获取天气…</div></div>
+            <div id="weather-status" class="weather-status" role="status">等待更新</div>
+          </section>
+        </div>
+      </section>
+
+      <section class="advice" aria-labelledby="advice-title" aria-live="polite">
+        <div class="advice-heading"><span class="advice-icon" aria-hidden="true">✦</span><h2 id="advice-title" data-i18n="adviceTitle">出门提醒</h2></div>
+        <div id="advice-content" class="advice-content"><span data-i18n="adviceLoading">正在获取天气提醒…</span></div>
+      </section>
+
+      <div class="section-heading">
+        <div><span class="section-index" data-i18n="dayLabel">01 / 今天</span><h2 data-i18n="overview">实时车次信息</h2></div>
+        <span class="section-side" data-i18n="glance">一览今日 ↗</span>
+      </div>
+
+      <div class="dashboard-grid">
+        <section class="card transit-card" aria-labelledby="rail-title">
+          <div class="card-top">
+            <div class="card-heading"><span class="card-icon rail-icon"><i class="fa-solid fa-train-subway" aria-hidden="true"></i><span class="icon-fallback">🚆</span></span><div><span class="overline" data-i18n="railLabel">S-BAHN</span><h3 id="rail-title">Vaterstetten</h3><span class="card-subtitle" data-i18n="railSubtitle">S-Bahn 车站</span></div></div>
+            <span class="live-badge"><span class="live-dot"></span><span data-i18n="departureInfo">发车信息</span></span>
+          </div>
+          <div class="list-label"><span data-i18n="routeDirection">线路 / 方向</span><span data-i18n="departureWait">发车 / 等待</span></div>
+          <div id="rail-content" class="departures"><div class="loading" data-i18n="transitLoading">正在获取发车信息…</div></div>
+          <div class="card-footer"><span id="rail-status" role="status">等待更新</span><span data-i18n="transitRefresh">每 60 秒更新 ↻</span></div>
+        </section>
+
+        <section class="card transit-card bus-card" aria-labelledby="bus-title">
+          <div class="card-top">
+            <div class="card-heading"><span class="card-icon bus-icon"><i class="fa-solid fa-bus-simple" aria-hidden="true"></i><span class="icon-fallback">🚌</span></span><div><span class="overline" data-i18n="busLabel">区域公交</span><h3 id="bus-title">Rose-Breitenbach-Pl.</h3><span class="card-subtitle" data-i18n="busSubtitle">Vaterstetten · 公交站</span></div></div>
+            <span class="live-badge"><span class="live-dot"></span><span data-i18n="departureInfo">发车信息</span></span>
+          </div>
+          <div class="list-label"><span data-i18n="routeDirection">线路 / 方向</span><span data-i18n="departureWait">发车 / 等待</span></div>
+          <div id="bus-content" class="departures"><div class="loading" data-i18n="transitLoading">正在获取发车信息…</div></div>
+          <div class="card-footer"><span id="bus-status" role="status">等待更新</span><span data-i18n="transitRefresh">每 60 秒更新 ↻</span></div>
+        </section>
+      </div>
+      <div class="bottom-note"><span><span class="live-dot"></span><span data-i18n="bottomLeft">为每一次出发做好准备</span></span><span data-i18n="bottomRight">祝你今天愉快 ♥</span></div>
+    </main>
+    <footer class="site-footer">
+      <span><span data-i18n="weatherSource">天气数据：</span><a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a><span data-i18n="transitSource"> · 交通数据：</span><a href="https://transitous.org/sources/" target="_blank" rel="noopener noreferrer" data-i18n="sources">Transitous 数据来源</a> · <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a></span>
+      <span data-i18n="disclaimer">实际发车请以车站信息为准</span>
+    </footer>
+  </div>
+  <script type="module" src="./js/app.js?v=8"></script>
+</body>
+</html>

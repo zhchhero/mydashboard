@@ -10,7 +10,7 @@
   <link rel="apple-touch-icon" href="./icons/icon-192.png">
   <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
-  <link rel="stylesheet" href="./styles.css?v=8">
+  <link rel="stylesheet" href="./styles.css?v=14">
   <title>Sunshine Continent Dashboard</title>
 </head>
 <body>
@@ -69,9 +69,9 @@
       </div>
 
       <div class="dashboard-grid">
-        <section class="card transit-card" aria-labelledby="rail-title">
+        <section class="card transit-card" aria-label="S-Bahn" data-i18n-aria="railLabel">
           <div class="card-top">
-            <div class="card-heading"><span class="card-icon rail-icon"><i class="fa-solid fa-train-subway" aria-hidden="true"></i><span class="icon-fallback">🚆</span></span><div><span class="overline" data-i18n="railLabel">S-BAHN</span><h3 id="rail-title">Vaterstetten</h3><span class="card-subtitle" data-i18n="railSubtitle">S-Bahn 车站</span></div></div>
+            <div class="card-heading"><span class="card-icon rail-icon"><i class="fa-solid fa-train-subway" aria-hidden="true"></i><span class="icon-fallback">🚆</span></span><div><span class="overline" data-i18n="railLabel">S-BAHN</span><span class="station-picker" data-station-picker="rail"><button id="rail-station-trigger" class="station-picker-trigger" type="button" aria-haspopup="listbox" aria-expanded="false" aria-controls="rail-station-menu"><span id="rail-station-current">Vaterstetten</span><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></button><span id="rail-station-menu" class="station-picker-menu" role="listbox" aria-label="选择 S-Bahn 车站" data-i18n-aria="railSelectLabel" hidden><button class="station-picker-option" type="button" role="option" data-station-key="rail" aria-selected="true"><span>Vaterstetten</span><i class="fa-solid fa-check" aria-hidden="true"></i></button><button class="station-picker-option" type="button" role="option" data-station-key="trudering" aria-selected="false"><span>Trudering</span><i class="fa-solid fa-check" aria-hidden="true"></i></button></span></span><span class="card-subtitle" data-i18n="railSubtitle">S-Bahn 车站</span></div></div>
             <span class="live-badge"><span class="live-dot"></span><span data-i18n="departureInfo">发车信息</span></span>
           </div>
           <div class="list-label"><span data-i18n="routeDirection">线路 / 方向</span><span data-i18n="departureWait">发车 / 等待</span></div>
@@ -79,14 +79,36 @@
           <div class="card-footer"><span id="rail-status" role="status">等待更新</span><span data-i18n="transitRefresh">每 60 秒更新 ↻</span></div>
         </section>
 
-        <section class="card transit-card bus-card" aria-labelledby="bus-title">
+        <section class="card transit-card bus-card" aria-label="区域公交" data-i18n-aria="busLabel">
           <div class="card-top">
-            <div class="card-heading"><span class="card-icon bus-icon"><i class="fa-solid fa-bus-simple" aria-hidden="true"></i><span class="icon-fallback">🚌</span></span><div><span class="overline" data-i18n="busLabel">区域公交</span><h3 id="bus-title">Rose-Breitenbach-Pl.</h3><span class="card-subtitle" data-i18n="busSubtitle">Vaterstetten · 公交站</span></div></div>
+            <div class="card-heading"><span class="card-icon bus-icon"><i class="fa-solid fa-bus-simple" aria-hidden="true"></i><span class="icon-fallback">🚌</span></span><div><span class="overline" data-i18n="busLabel">区域公交</span><span class="station-picker" data-station-picker="bus"><button id="bus-station-trigger" class="station-picker-trigger" type="button" aria-haspopup="listbox" aria-expanded="false" aria-controls="bus-station-menu"><span id="bus-station-current">Rose-Breitenbach-Pl.</span><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></button><span id="bus-station-menu" class="station-picker-menu" role="listbox" aria-label="选择公交站" data-i18n-aria="busSelectLabel" hidden><button class="station-picker-option" type="button" role="option" data-station-key="bus" aria-selected="true"><span>Rose-Breitenbach-Pl.</span><i class="fa-solid fa-check" aria-hidden="true"></i></button><button class="station-picker-option" type="button" role="option" data-station-key="returnbus" aria-selected="false"><span>Vaterstetten (S)</span><i class="fa-solid fa-check" aria-hidden="true"></i></button></span></span><span class="card-subtitle" data-i18n="busSubtitle">公交站</span></div></div>
             <span class="live-badge"><span class="live-dot"></span><span data-i18n="departureInfo">发车信息</span></span>
           </div>
           <div class="list-label"><span data-i18n="routeDirection">线路 / 方向</span><span data-i18n="departureWait">发车 / 等待</span></div>
           <div id="bus-content" class="departures"><div class="loading" data-i18n="transitLoading">正在获取发车信息…</div></div>
           <div class="card-footer"><span id="bus-status" role="status">等待更新</span><span data-i18n="transitRefresh">每 60 秒更新 ↻</span></div>
+        </section>
+
+        <section class="card transfer-card" aria-labelledby="transfer-title">
+          <div class="card-top">
+            <div class="card-heading">
+              <span class="card-icon transfer-icon" aria-hidden="true">↔</span>
+              <div><span class="overline" data-i18n="transferOverline">UMSTEIGEN</span><h3 id="transfer-title" data-i18n="transferTitle">换乘提醒</h3><span class="card-subtitle" data-i18n="transferSubtitle">Vaterstetten (S) · 451 路指定方向</span></div>
+            </div>
+            <span class="live-badge"><span class="live-dot"></span><span data-i18n="transferBadge">Transitous API</span></span>
+          </div>
+          <p class="transfer-note" data-i18n="transferNote">间隔按 API 时间计算；未计入步行时间，小于 3 分钟可能较紧。</p>
+          <div id="transfer-content" class="transfer-grid">
+            <section class="transfer-direction" aria-labelledby="transfer-bus-rail-title">
+              <h4 id="transfer-bus-rail-title" data-i18n="transferBusToRail">出发 · 451（Vaterstetten 方向）→ S-Bahn</h4>
+              <div class="transfer-list" data-transfer-list="busToRail"><div class="loading" data-i18n="transferLoading">正在查询换乘…</div></div>
+            </section>
+            <section class="transfer-direction" aria-labelledby="transfer-rail-bus-title">
+              <h4 id="transfer-rail-bus-title" data-i18n="transferRailToBus">回家 · S-Bahn → 451（经 Karwendelplatz）</h4>
+              <div class="transfer-list" data-transfer-list="railToBus"><div class="loading" data-i18n="transferLoading">正在查询换乘…</div></div>
+            </section>
+          </div>
+          <div class="card-footer"><span id="transfer-status" role="status">等待更新</span><span data-i18n="transitRefresh">每 60 秒更新 ↻</span></div>
         </section>
       </div>
       <div class="bottom-note"><span><span class="live-dot"></span><span data-i18n="bottomLeft">为每一次出发做好准备</span></span><span data-i18n="bottomRight">祝你今天愉快 ♥</span></div>
@@ -96,6 +118,6 @@
       <span data-i18n="disclaimer">实际发车请以车站信息为准</span>
     </footer>
   </div>
-  <script type="module" src="./js/app.js?v=8"></script>
+  <script type="module" src="./js/app.js?v=18"></script>
 </body>
 </html>

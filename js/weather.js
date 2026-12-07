@@ -1,5 +1,5 @@
-import { config } from "../config.js?v=6";
-import { t } from "./i18n.js?v=8";
+import { config } from "../config.js?v=9";
+import { t } from "./i18n.js?v=11";
 
 const descriptions = {
   0: ["clear", "sun"], 1: ["mostlyClear", "sun"], 2: ["partlyCloudy", "cloud-sun"],

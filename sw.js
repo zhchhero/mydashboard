@@ -1,7 +1,7 @@
-const CACHE = "family-home-shell-v8";
+const CACHE = "family-home-shell-v22";
 const SHELL = [
-  "./", "./index.html", "./styles.css?v=8", "./config.js?v=6", "./js/app.js?v=8",
-  "./js/storage.js", "./js/weather.js?v=8", "./js/transit.js?v=8", "./js/i18n.js?v=8",
+  "./", "./index.html", "./styles.css?v=14", "./config.js?v=11", "./js/app.js?v=18",
+  "./js/storage.js", "./js/weather.js?v=10", "./js/transit.js?v=15", "./js/i18n.js?v=16",
   "./manifest.webmanifest?v=6", "./icons/icon.svg", "./icons/icon-192.png", "./icons/icon-512.png",
 ];
 

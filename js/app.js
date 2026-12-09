@@ -308,7 +308,7 @@ for (const [name, group] of Object.entries(stationGroups)) {
     option.addEventListener("click", () => chooseStation(name, option.dataset.stationKey));
   });
   group.picker.addEventListener("focusout", (event) => {
-    if (!group.picker.contains(event.relatedTarget)) closeStationPicker(name);
+    if (event.relatedTarget && !group.picker.contains(event.relatedTarget)) closeStationPicker(name);
   });
 }
 document.addEventListener("pointerdown", (event) => {
